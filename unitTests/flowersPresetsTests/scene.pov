@@ -1,6 +1,19 @@
 #version 3.7;
 
-global_settings{ assumed_gamma 1.0 }
+#declare UseRadiosity = true;
+
+global_settings{ assumed_gamma 1.0 
+	#if( UseRadiosity )
+		#default { finish{ ambient 0 } }
+		radiosity{
+			pretrace_start 64 / image_width
+			pretrace_end 4 / image_width
+			count 800
+			nearest_count 9
+			recursion_limit 1
+		}
+	#end	
+}
 
 background{ color srgb 0.75 }
 
